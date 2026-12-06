@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>O Enxoval mudou de endereço</title>
+<script>
+// O site mudou para o Firebase Hosting. Leva junto o grupo salvo neste aparelho (o link sozinho não abre os dados:
+// é preciso entrar com a conta de novo no endereço novo).
+(function () {
+  var NEW = 'https://enxoval-xubirubi.web.app/';
+  var hash = location.hash;
+  if (!/grupo=/.test(hash)) {
+    var code = '';
+    try { code = (localStorage.getItem('enxoval-xubi-grupo') || '').replace(/"/g, ''); } catch (e) {}
+    hash = /^[a-z0-9]{16,40}$/.test(code) ? '#grupo=' + code : hash;
+  }
+  location.replace(NEW + hash);
+})();
+</script>
+<style>body{font:16px system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#1f2d3d}a{color:#1f4e7a}</style>
+</head>
+<body>
+<h1>O Enxoval mudou de endereço</h1>
+<p>Agora ele fica em <a href="https://enxoval-xubirubi.web.app/">enxoval-xubirubi.web.app</a>. Abra por lá, entre com a sua conta e, se usava o app instalado, instale de novo pelo endereço novo.</p>
+</body>
+</html>
